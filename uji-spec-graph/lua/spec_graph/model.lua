@@ -402,7 +402,8 @@ local function matches_filters(frontmatter, filters)
 end
 
 -- Searches spec content line by line. Returns { matches, truncated, next_offset },
--- or nil and a message for a bad pattern.
+-- or nil and a message for a bad pattern. opts.compile(pattern) builds a regex
+-- matcher with a test(line) method for the host.
 function M.grep(file_entries, opts)
     local limit = math.floor(opts.limit or 200)
     if limit < 1 then limit = 200 end
@@ -410,7 +411,7 @@ function M.grep(file_entries, opts)
     local ignore_case = opts.ignoreCase ~= false
     local test
     if opts.regex then
-        local matcher, err = uji.regex((ignore_case and "(?i)" or "") .. opts.pattern)
+        local matcher, err = opts.compile((ignore_case and "(?i)" or "") .. opts.pattern)
         if not matcher then return nil, err end
         test = function(line) return matcher:test(line) end
     elseif ignore_case then

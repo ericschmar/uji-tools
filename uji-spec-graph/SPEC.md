@@ -5,6 +5,7 @@ status: active
 title: Spec-graph uji pack
 depends-on: []
 tags: [spec-graph, uji-plugin]
+references: [module-claude-spec-graph]
 ---
 
 ## Responsibility
@@ -15,12 +16,17 @@ that makes applicable specs authoritative without requiring unrelated reading.
 
 ## Boundary
 
-The pack is pure Lua running inside uji; it needs no Bun, Node or build step.
-`lua/spec_graph/yaml.lua` reads the YAML subset frontmatter uses. `model.lua`
-owns the is-a-spec rule, in-place frontmatter editing, the derived graph,
-validation, bounded graph slices and content grep, and never touches the
-filesystem. `init.lua` scans the project, formats results, and registers the
-tools through `uji.tool.add` and the rule through `uji.context.add`.
+The pack is pure Lua; it needs no Bun, Node or build step. `lua/spec_graph/yaml.lua`
+reads the YAML subset frontmatter uses. `model.lua` owns the is-a-spec rule,
+in-place frontmatter editing, the derived graph, validation, bounded graph slices
+and content grep, and never touches the filesystem or a host. `core.lua` holds
+the seven tool handlers, their schemas, the path rules and output bounds. It is
+host-neutral: it reaches the filesystem, regex, root and error messages only
+through the host it is configured with. `init.lua` is the uji host adapter; it
+binds `uji.fs`, `uji.regex`, `uji.session` and `uji.message`, registers the tools
+through `uji.tool.add`, the rule through `uji.context.add`, and the plan-mode
+guard. The Claude Code host is documented in
+[module-claude-spec-graph](claude-spec-graph/SPEC.md), which reuses `core.lua`.
 
 The spec root is the session's working directory. Every call rescans the
 filesystem, so external edits are always seen and no index is authoritative.

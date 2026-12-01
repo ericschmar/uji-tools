@@ -8,6 +8,7 @@ Each project keeps its own source, dependencies, tests, and documentation.
 - [uji-subagents](uji-subagents/README.md): background agents, live conversations, steering, and a compact sidebar.
 - [uji-goal](uji-goal/README.md): persistent project goals, tasks, and bounded continuation.
 - [uji-spec-graph](uji-spec-graph/README.md): spec navigation and editing tools, plus a spec-writing skill.
+- [claude-spec-graph](claude-spec-graph/README.md): the spec-graph tools as a stdio MCP server for Claude Code.
 - [pocketbase-mcp](pocketbase-mcp/README.md): a PocketBase MCP server.
 
 ## Install as a uji pack
@@ -87,6 +88,7 @@ Run checks from each project's own directory:
 - `uji-subagents`: `python3 tests/check.py`
 - `uji-goal`: `python3 tests/check.py` and `python3 tests/terminal.py`
 - `uji-spec-graph`: `python3 tests/check.py`
+- `claude-spec-graph`: `python3 tests/check.py`
 - `pocketbase-mcp`: `npm run build` (requires the project's documented build tools, including pnpm)
 
 ## Repository and licensing
