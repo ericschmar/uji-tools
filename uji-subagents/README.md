@@ -88,7 +88,11 @@ Agents from the project ask for approval before they run unless
 | `tasks` | A list of `{ agent, task }` in parallel |
 | `chain` | A list of `{ agent, task }` in order |
 | `cwd` | Working directory for the task; defaults to the parent's |
-| `scope` | `user`, `project` or `both` for this call |
+| `scope` | Agent definition locations: `user` (config and packs), `project` (`.uji/agents/` only), or `both`. Defaults to the configured scope (`user` unless changed). |
+
+Scope does not select the task's working directory. To run your config's
+`worker` agent on a project, keep the default `user` scope (or use `both`)
+and set `cwd` if needed. `project` scope excludes config and pack agents.
 
 Every item may carry its own `cwd`. In a chain, `{previous}` in a task is
 replaced with the previous step's answer, and a failed step cancels the rest of

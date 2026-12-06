@@ -10,6 +10,12 @@ Each project keeps its own source, dependencies, tests, and documentation.
 - [uji-spec-graph](uji-spec-graph/README.md): spec navigation and editing tools, plus a spec-writing skill.
 - [pocketbase-mcp](pocketbase-mcp/README.md): a PocketBase MCP server.
 
+## Install spec-graph in bise
+
+The `uji-spec-graph/` directory is also an Agent Plugins 1.0 plugin for bise,
+sharing the same seven tools and skill through a stdio MCP adapter. See its
+[bise installation instructions](uji-spec-graph/README.md#install-in-bise).
+
 ## Install as a uji pack
 
 Add the GitHub repository alongside your existing packs in
