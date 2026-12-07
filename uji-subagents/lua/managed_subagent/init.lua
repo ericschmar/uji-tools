@@ -63,7 +63,12 @@ function M.setup(options)
                 cwd = TASK.properties.cwd,
                 tasks = { type = "array", items = TASK },
                 chain = { type = "array", items = TASK },
-                scope = { type = "string", enum = { "user", "project", "both" } },
+                scope = {
+                    type = "string",
+                    enum = { "user", "project", "both" },
+                    description = "Agent definition locations, not the task working directory. user: config and packs; "
+                        .. "project: only .uji/agents/ (excludes config agents); both: all locations. Defaults to " .. opts.scope .. ".",
+                },
             }
         },
         policy = opts.policy,

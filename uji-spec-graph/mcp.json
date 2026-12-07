@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spec-graph": {
+      "command": "bun",
+      "args": ["${PLUGIN_ROOT}/mcp.ts"]
+    }
+  }
+}

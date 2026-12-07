@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "spec-graph",
+  "version": "0.1.0",
+  "description": "Navigate and maintain frontmatter-tagged Markdown specs as a graph."
+}

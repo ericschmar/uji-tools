@@ -172,6 +172,24 @@ test('agent discovery scope and project approval', function()
     eq(agents.resolve({ agent = 'project', task = 'do', cwd = 3 }, opts), nil)
     uji.ui.select = ui; uji.config.files = original
 end)
+test('config agents resolve in user and both scopes but not project scope', function()
+    local original = uji.config.files
+    uji.config.files = function()
+        return { { name = 'worker.md', text = '---\nname: worker\ndescription: Implements changes\n---\nImplement.',
+            path = '/config/agents/worker.md', project = false } }
+    end
+    local opts = { scope = 'user', max_tasks = 8, confirm_project = true }
+    for _, scope in ipairs({ 'user', 'both' }) do
+        local resolved = assert(agents.resolve({ agent = 'worker', task = 'do', scope = scope }, opts))
+        eq(resolved[1].found.path, '/config/agents/worker.md')
+    end
+    local resolved, err = agents.resolve({ agent = 'worker', task = 'do', scope = 'project' }, opts)
+    eq(resolved, nil)
+    assert(err:find('project', 1, true))
+    assert(err:find('user', 1, true))
+    assert(err:find('both', 1, true))
+    uji.config.files = original
+end)
 test('UI and worker modules load in the installed runtime', function()
     assert(require('managed_subagent.ui').wrap_theme)
     require('managed_subagent.worker').check()
@@ -189,6 +207,9 @@ test('interactive setup registers managed tools and cleanup without a model call
     for _, name in ipairs({ 'subagent', 'subagent_status', 'subagent_steer', 'subagent_stop' }) do
         assert(tools.get(name), name .. ' must be registered')
     end
+    local scope = tools.get('subagent').parameters.properties.scope.description
+    assert(scope:find('excludes config agents', 1, true))
+    assert(scope:find('Defaults to user.', 1, true))
     eq(tools.get('subagent_status').run({}), 'No managed agents yet.')
     plugin.manager:shutdown()
 end)

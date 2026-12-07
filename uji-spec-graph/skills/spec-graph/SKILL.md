@@ -5,6 +5,14 @@ description: "Use when locating, reading, creating, updating, or validating proj
 
 # Spec graph
 
+## Host integration
+
+The tool names below are logical names. In bise, discover their MCP equivalents
+through tool search; the plugin is named `spec-graph`. Use the host's normal file
+read/edit/write tools for spec prose. In uji, the tools are registered directly.
+MCP mutation annotations are descriptive, not approval enforcement; the host owns
+permissions. After an interrupted mutation, inspect the file before retrying.
+
 ## Specs are the ground truth
 
 - Specs describe the architecture, decisions, contracts, and boundaries behind the code — the intent

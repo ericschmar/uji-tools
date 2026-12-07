@@ -72,7 +72,15 @@ function M.resolve(args, opts)
         if item.cwd ~= nil and (type(item.cwd) ~= "string" or item.cwd == "") then return nil,
                 "invalid working directory" end
         local agent = found[item.agent]
-        if not agent then return nil, "there is no agent `" .. tostring(item.agent) .. "`" end
+        if not agent then
+            local err = "there is no agent `" .. tostring(item.agent) .. "` in scope `" .. scope .. "`"
+            if scope == "project" then
+                err = err .. "; project scope only searches .uji/agents/. For config or pack agents, use scope `user` or `both`."
+            elseif scope == "user" then
+                err = err .. "; user scope only searches config and packs. For project agents, use scope `project` or `both`."
+            end
+            return nil, err
+        end
         resolved[#resolved + 1] = { found = agent, task = item.task, cwd = item.cwd or args.cwd }
         if agent.source == "project" then from[#from + 1] = agent.path end
     end

@@ -1,12 +1,51 @@
-# Spec graph for uji
+# Spec graph for uji and bise
 
 A pure-Lua uji pack ported from [JetBrains/thinkrail's spec-graph extension](https://github.com/JetBrains/thinkrail/tree/main/packages/spec-graph).
 
 It gives uji seven tools for navigating and maintaining specs, a spec-writing
-skill, and a context rule that keeps applicable specs authoritative. It does not
+skill, and (in uji) a context rule that keeps applicable specs authoritative. It does not
 require pi or thinkrail and does not add a graph viewer.
 
-## Install
+## Install in bise
+
+Requires [Bun](https://bun.sh) on PATH. The same directory serves both hosts;
+there is no separate copy of the spec implementation.
+
+From the repository root:
+
+```sh
+bun install --cwd uji-spec-graph --frozen-lockfile
+mkdir -p ~/.agents/plugins
+ln -s /absolute/path/to/uji-tools/uji-spec-graph ~/.agents/plugins/spec-graph
+bise plugins
+```
+
+Use the real absolute checkout path in the symlink command. For a project-only
+installation, link into `<project>/.agents/plugins/spec-graph` instead. Start a
+new bise session or reload to pick up the plugin. The skill appears as
+`spec_graph:spec-graph`; discover the seven MCP tools through bise's tool search.
+No Lua configuration or manifest generation is needed for bise.
+
+`mcp.json` starts `bun ${PLUGIN_ROOT}/mcp.ts`. Bise launches servers in the plugin
+directory, so the adapter uses bise's `BEND_WORKDIR` environment variable as the
+project root. An explicit `--root` takes precedence. Without either, a plugin
+launch fails rather than accidentally indexing the plugin checkout. To set an
+explicit project root, append `"--root", "/absolute/path/to/project"` to the
+server's `args` in `mcp.json`. Other stdio MCP clients can use the same entry;
+outside a plugin launch, the fallback root is the server's working directory.
+
+The adapter returns the same bounded text as uji and marks tool failures with
+MCP's `isError`. Read-only/destructive annotations are hints, not a permission
+system: configure mutation approval in the host. Uji's approval defaults and
+plan-mode guard are not enforced by the MCP server. If a mutation is interrupted,
+inspect the file before retrying; the server does not retry it.
+
+Bise currently does not support plugin hooks. The skill and MCP server
+instructions explain the spec-authority workflow, but cannot install uji's
+always-on context rule. For a persistent project rule, add that guidance to the
+project instructions your bise configuration loads.
+
+## Install in uji
 
 Requires only uji. There is nothing to build or install.
 

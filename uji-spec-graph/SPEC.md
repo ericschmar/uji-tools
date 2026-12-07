@@ -31,6 +31,22 @@ guard. The Claude Code host is documented in
 The spec root is the session's working directory. Every call rescans the
 filesystem, so external edits are always seen and no index is authoritative.
 
+## MCP integration
+
+The same directory is an Agent Plugins 1.0 plugin for bise. `mcp.ts` registers
+`tools/` directly with an MCP stdio server, reusing their schemas and validating
+arguments before execution. The root is fixed at startup: an explicit `--root`
+argument, then bise's `BEND_WORKDIR`, then the server's working directory for
+non-plugin clients. A plugin launch (`PLUGIN_ROOT` set) without either an explicit
+root or `BEND_WORKDIR` fails closed, because bise launches in the plugin directory.
+Only bounded text and the error flag cross MCP; internal `details` are not exposed.
+Read-only and destructive annotations describe behavior but do not enforce host
+permissions or uji's plan-mode guard. The adapter never retries a mutation.
+
+The skill is shared between hosts. MCP server instructions communicate the
+spec-authority rule, but bise's plugin API has no hook support and cannot install
+uji's always-on context rule. The Lua integration remains unchanged.
+
 ## Invariants
 
 - The filesystem is the source of truth. Specs are Markdown files whose YAML
