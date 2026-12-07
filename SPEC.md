@@ -14,6 +14,10 @@ list. `setup()` registers the bundled goal, subagent and spec-graph directories
 as local packs within that one checkout; uji's pack manager owns cloning and
 updating the collection.
 
+`uji-ui-smell` is a skill root, not a pack: `setup()` does not mount it. Users
+add `path("uji-ui-smell/skills")` to their skills roots themselves
+([module-ui-smell](uji-ui-smell/SPEC.md)).
+
 Mounting is idempotent and does not call the child plugins' setup functions,
 select a theme, install dependencies, build code, or start an MCP server. Users
 explicitly configure each feature. Child directories remain independently

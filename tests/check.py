@@ -27,5 +27,6 @@ with tempfile.TemporaryDirectory(prefix="uji-tools-pack-") as temporary:
         text=True,
         timeout=30,
     )
+    assert (checkout / "uji-ui-smell/skills/ui-smell/SKILL.md").is_file()
     assert "passed root pack" in result.stdout, result.stdout + result.stderr
     print(result.stdout.strip())

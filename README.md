@@ -9,6 +9,7 @@ Each project keeps its own source, dependencies, tests, and documentation.
 - [uji-goal](uji-goal/README.md): persistent project goals, tasks, and bounded continuation.
 - [uji-spec-graph](uji-spec-graph/README.md): spec navigation and editing tools, plus a spec-writing skill.
 - [claude-spec-graph](claude-spec-graph/README.md): the spec-graph tools as a stdio MCP server for Claude Code.
+- [uji-ui-smell](uji-ui-smell/README.md): a skill for auditing UI and copy against common AI-generated UI smells.
 - [pocketbase-mcp](pocketbase-mcp/README.md): a PocketBase MCP server.
 
 ## Install as a uji pack
@@ -43,6 +44,7 @@ of your existing `require("skills").setup(...)` call:
 
 ```lua
 tools.path("uji-spec-graph/skills")
+tools.path("uji-ui-smell/skills")
 ```
 
 Point your existing PocketBase MCP server configuration at:
@@ -88,6 +90,7 @@ Run checks from each project's own directory:
 - `uji-subagents`: `python3 tests/check.py`
 - `uji-goal`: `python3 tests/check.py` and `python3 tests/terminal.py`
 - `uji-spec-graph`: `python3 tests/check.py`
+- `uji-ui-smell`: `python3 tests/check.py` (from the repository root, covers the skill)
 - `claude-spec-graph`: `python3 tests/check.py`
 - `pocketbase-mcp`: `npm run build` (requires the project's documented build tools, including pnpm)
 
