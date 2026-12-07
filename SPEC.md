@@ -18,6 +18,13 @@ updating the collection.
 add `path("uji-ui-smell/skills")` to their skills roots themselves
 ([module-ui-smell](uji-ui-smell/SPEC.md)).
 
+`config/init.lua` is the owner's personal uji configuration, stored in the
+repository and symlinked from `~/.config/uji/init.lua` so it syncs across
+machines. It is user configuration, not part of the pack's `setup()`; it may
+require the collection and the bundled plugins, but the collection does not load
+it. It must contain no literal credentials; provider keys come from environment
+variables it names.
+
 Mounting is idempotent and does not call the child plugins' setup functions,
 select a theme, install dependencies, build code, or start an MCP server. Users
 explicitly configure each feature. Child directories remain independently
@@ -33,4 +40,5 @@ an authorization boundary for the tools themselves.
 The Git checkout ships Lua source, not node_modules or PocketBase's generated
 bundle. Spec-graph is pure Lua; users build PocketBase using its project
 instructions. Runtime configuration uses
-pack-relative resource paths. Credentials remain outside the repository.
+pack-relative resource paths. Credentials remain outside the repository, in
+the environment.

@@ -36,6 +36,24 @@ including the subagent theme wrapper.
 changing your config. A remote installation only includes committed and pushed
 changes; use the local development option below to test unpublished edits.
 
+### Personal config across machines
+
+`config/init.lua` is a copy of a personal `~/.config/uji/init.lua`, kept in this
+repository so several machines share one setup. It holds no secrets: the model
+provider reads its key from `LIVAI_API_KEY` in the environment, so set that
+variable on each machine. Do not add literal keys or tokens to the file.
+
+On each machine, clone the repository to `~/development/uji-tools` (the paths
+in the config assume it) and link the file into uji's config directory:
+
+```sh
+ln -sf ~/development/uji-tools/config/init.lua ~/.config/uji/init.lua
+```
+
+Edit `config/init.lua` in the repository and commit it, then pull on the other
+machines and run `/reload`. Machine-specific settings belong in the environment,
+not in this file.
+
 ### Skills and resource paths
 
 `tools.path(relative)` resolves a resource inside the installed pack, regardless
@@ -53,8 +71,7 @@ Point your existing PocketBase MCP server configuration at:
 cmd = { "node", tools.path("pocketbase-mcp/build/index.js") }
 ```
 
-Supply PocketBase credentials through the environment. Do not commit credentials
-or your personal uji configuration.
+Supply PocketBase credentials through the environment. Do not commit credentials.
 
 ### Runtime dependencies
 
